@@ -50,7 +50,11 @@ The workspace did not include pre-existing `practice-data.csv`, `data-dictionary
 - **Failed request simulation:** Verified `500`, `404`, `network`, `timeout`, `invalid-schema`, `empty`, and `409 unavailable-slot` directly in the running UI and via `curl`. None produced false booking confirmations or exposed stack traces. Switching back to Normal mode restored all 18 valid services.
 - **Console check:** Zero console errors during normal browsing. The only console error lines recorded during the fault test run corresponded to the 3 intentional simulated HTTP 500, 404, and 409 responses.
 
-## 6. Known Limitations
+## 6. Post-recording hardening note
+
+After the recorded 2026-12-25 QA run, the API origin policy was tightened: arbitrary localhost origins are no longer implicitly trusted, client-supplied `X-Forwarded-Host` is no longer used for origin approval, and reverse-proxy deployments require an explicit configured public origin. The production start/build scripts were also corrected. The recorded results below predate these changes; rerun the relevant security, build, and smoke tests before treating the updated branch as fully verified.
+
+## 7. Known Limitations
 
 - Automated `axe-core` audit is marked `NOT RUN` because `axe-core` is not installed in `package.json`.
 - Browser verification used Headless Chromium only (Firefox/Safari not installed in this container).

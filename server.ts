@@ -217,29 +217,30 @@ const reservedSlotKeys = new Set<string>();
 function isAllowedOrigin(req: Request): boolean {
   const origin = req.headers.origin;
   if (!origin) return true; // Same-origin or curl/non-browser request
-  const host = (req.headers['x-forwarded-host'] as string) || req.headers.host || '';
   const configured = process.env.ALLOWED_ORIGIN || process.env.APP_URL || '';
+
   try {
-    const parsedOrigin = new URL(origin);
-    if (host && parsedOrigin.host === host) return true;
-    if (configured && origin === configured) return true;
-    if (
-      parsedOrigin.hostname === 'localhost' ||
-      parsedOrigin.hostname === '127.0.0.1'
-    ) {
-      return true;
-    }
+    const requestedOrigin = new URL(origin).origin;
+    const requestOrigin = new URL(`${req.protocol}://${req.get('host')}`).origin;
+
+    // Allow same-origin browser requests.
+    if (requestedOrigin === requestOrigin) return true;
+
+    // Reverse-proxy deployments must configure their exact public origin.
+    // Do not trust client-supplied X-Forwarded-Host values as an allowlist.
+    if (configured && requestedOrigin === new URL(configured).origin) return true;
   } catch {
     return false;
   }
+
+  // Do not implicitly trust every localhost origin; only same-origin or
+  // explicitly configured origins are accepted.
   return false;
 }
 
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1);
-
   // Security headers (no X-Frame-Options so AI Studio preview iframe works)
   app.use((_req: Request, res: Response, next: NextFunction) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
