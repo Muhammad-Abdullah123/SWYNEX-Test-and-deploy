@@ -28,8 +28,10 @@ SlotVerify is a **fictional local sandbox** designed for QA testing and academic
 
 5. **Origin & Header Protections**
    - Express disables `X-Powered-By`, sets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
-   - Local `/api/*` CORS restricts allowed origins to the request host, configured `ALLOWED_ORIGIN`/`APP_URL`, or `localhost`/`127.0.0.1` instead of wildcard `*`.
+   - Browser requests to `/api/*` are accepted only when the request origin matches the request's same origin or the explicitly configured `ALLOWED_ORIGIN` / `APP_URL` origin. Arbitrary localhost origins are not implicitly trusted.
+   - Client-supplied `X-Forwarded-Host` is not used as an origin allowlist. Reverse-proxy deployments must configure their exact public origin with `ALLOWED_ORIGIN`.
    - JSON request body size is capped at `16kb`.
+   - Requests without an `Origin` header remain allowed for local command-line testing; this is not authentication or authorization.
 
 ## Assumptions & Limitations
 
