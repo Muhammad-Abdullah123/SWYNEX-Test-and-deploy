@@ -1,0 +1,25 @@
+service_id,name,duration_min,price,available_slot,qa_status,qa_issues,transformation_note,data_origin
+SRV-001,Deep Home Cleaning,120,145.00,2026-12-28T09:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-002,HVAC Seasonal Tune-Up,90,115.00,2026-12-28T11:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-003,Plumbing Leak Inspection,60,85.00,2026-12-28T13:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-004,Electrical Safety Audit,75,130.00,2026-12-28T15:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-005,Carpet Steam Refresh,90,110.00,2026-12-29T09:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-006,Smart Thermostat Setup,45,95.00,2026-12-29T11:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-007,Kitchen Appliance Check,60,80.00,2026-12-29T14:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-008,Window Exterior Wash,,70.00,2026-12-29T16:00,FLAGGED,duration_min is missing,Preserved empty value (not silently replaced),SYNTHETIC
+SRV-009,Gutter Debris Clearing,90,125.00,2026-12-30T08:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-010,Air Duct Sanitation,150,210.00,2026-12-30T10:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-011,Lock & Deadbolt Rekey,45,75.00,2026-12-30T13:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-012,Dryer Vent Cleaning,60,90.00,2026-12-30T15:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-013,Water Heater Flush,90,140.00,2026-12-31T09:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-014,Solar Panel Rinse,120,175.00,2026-12-31T11:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-015,Attic Insulation Check,60,-45.00,2026-12-31T14:00,FLAGGED,price must be > 0,Preserved original negative value for audit,SYNTHETIC
+SRV-016,Roof Shingle Inspection,90,160.00,2027-01-02T09:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-017,Pest Prevention Survey,60,95.00,2027-01-02T11:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-018,Garage Door Lubrication,45,65.00,2027-01-02T14:30,VALID,None,Unmodified from original,SYNTHETIC
+SRV-019,Lawn Aeration Session,0,120.00,2027-01-03T09:00,FLAGGED,duration_min must be >= 15; duplicate service_id SRV-019,Preserved original value for audit,SYNTHETIC
+SRV-019,Fence Gate Alignment,45,78.00,2027-01-03T11:00,FLAGGED,duplicate service_id SRV-019,Preserved original duplicate ID for audit,SYNTHETIC
+SRV-021,,60,88.00,2027-01-03T13:30,FLAGGED,name is missing,Preserved empty value (not silently replaced),SYNTHETIC
+SRV-022,Patio Pressure Wash,120,155.00,invalid-slot-time,FLAGGED,available_slot is malformed ISO-8601 datetime,Preserved original invalid string for audit,SYNTHETIC
+SRV-023,Chimney Flue Sweep,90,165.00,2027-01-04T10:00,VALID,None,Unmodified from original,SYNTHETIC
+SRV-024,Smoke Detector Testing,30,55.00,2027-01-04T13:00,VALID,None,Unmodified from original,SYNTHETIC

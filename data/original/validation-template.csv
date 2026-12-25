@@ -1,0 +1,4 @@
+test_id,category,test_case,objective,input,expected_result,observed_result,status,evidence_ref,execution_date
+VAL-001,Data Validation,Valid service input,Confirm valid record passes all dictionary rules,"SRV-001 | Deep Home Cleaning | 120 | 145.00 | 2026-12-28T09:00",Accepted and displayed correctly,,NOT RUN,,
+VAL-002,Data Validation,Missing required input,Confirm missing duration_min and name are flagged without silent replacement,"SRV-008 (empty duration_min); SRV-021 (empty name)",Rejected or flagged without inventing values,,NOT RUN,,
+VAL-003,Data Validation,Invalid constraint violation,Confirm negative price and zero duration fail validation,"SRV-015 (price -45.00); SRV-019 (duration_min 0)",Validation error returned,,NOT RUN,,

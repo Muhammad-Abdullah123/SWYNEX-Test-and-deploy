@@ -1,0 +1,6 @@
+field_name,data_type,unit,required,constraints,description,source_note
+service_id,string,none,yes,"Unique identifier matching ^SRV-[0-9]{3}$","Unique service identifier","SYNTHETIC baseline dictionary (original file missing from workspace)"
+name,string,none,yes,"Non-empty string, length 3-80 characters","Human-readable service name","SYNTHETIC baseline dictionary"
+duration_min,integer,minutes,yes,"Positive integer between 15 and 480","Service duration in minutes","SYNTHETIC baseline dictionary"
+price,number,USD,yes,"Finite decimal number > 0 and <= 10000","Service price in USD","SYNTHETIC baseline dictionary"
+available_slot,datetime,ISO-8601 local,yes,"Matches YYYY-MM-DDTHH:mm and valid calendar date/time","Next available booking time slot","SYNTHETIC baseline dictionary"

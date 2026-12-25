@@ -1,0 +1,6 @@
+{
+  "name": "SlotVerify Service Booking & QA Demo",
+  "description": "Synthetic service booking sandbox and documented QA testing dashboard with responsive, keyboard-accessible, and fault-tolerant workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
